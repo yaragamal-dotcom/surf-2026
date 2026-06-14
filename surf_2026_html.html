@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SURF 2026</title>
+<style>
+  :root {
+    --navy:  #0B1F6B;
+    --blue:  #3B6EF8;
+    --lime:  #84cc16;
+    --mix:   #5fa8d3;   /* blue-lime blend midpoint */
+    --white: #ffffff;
+    --border:#e2e6f3;
+    --muted: #5a6490;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .container { max-width: 760px; margin: 0 auto; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 44px 44px 40px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* animated gradient blobs: blue + lime */
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(59,110,248,0.28) 0%, transparent 65%);
+    border-radius: 50%;
+    animation: blobA 6s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -20px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(132,204,22,0.18) 0%, transparent 65%);
+    border-radius: 50%;
+    animation: blobB 7s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes blobA {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(-20px, 20px) scale(1.1); }
+  }
+  @keyframes blobB {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(20px,-15px) scale(1.08); }
+  }
+
+  /* TrianglZ logo */
+  .trianglz-logo {
+    position: absolute; top: 26px; right: 34px;
+    z-index: 2;
+  }
+  .trianglz-logo img {
+    height: 20px;
+    filter: brightness(0) invert(1);
+    opacity: 0.7;
+  }
+  .trianglz-fallback {
+    display: none;
+    font-size:12px; font-weight:700;
+    letter-spacing:1.5px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* lime tag */
+  .lime-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(132,204,22,0.12);
+    color: var(--lime);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(132,204,22,0.3);
+    margin-bottom: 18px;
+    position: relative; z-index: 1;
+  }
+
+  .lime-tag .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 6px var(--lime);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50%      { opacity:.5; transform:scale(.7); }
+  }
+
+  /* SURF row */
+  .surf-row {
+    display: flex; align-items: center; gap: 18px;
+    margin-bottom: 22px;
+    position: relative; z-index: 1;
+  }
+
+  /* SURF icon with animated wave */
+  .surf-icon {
+    width: 64px; height: 64px;
+    border-radius: 15px;
+    background: rgba(59,110,248,0.15);
+    border: 1.5px solid rgba(59,110,248,0.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* animated wave SVG paths */
+  .wave-path-1 { animation: wave1 2.4s ease-in-out infinite; }
+  .wave-path-2 { animation: wave2 2.8s ease-in-out infinite; }
+  .wave-dot    { animation: waveDot 2.4s ease-in-out infinite; }
+
+  @keyframes wave1 {
+    0%,100% { d: path("M3 22 Q9 11 17 16 Q25 21 31 10"); }
+    50%      { d: path("M3 18 Q9 27 17 20 Q25 13 31 22"); }
+  }
+  @keyframes wave2 {
+    0%,100% { d: path("M3 27 Q10 18 17 22 Q24 26 31 17"); }
+    50%      { d: path("M3 23 Q10 30 17 26 Q24 20 31 27"); }
+  }
+  @keyframes waveDot {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(5px); }
+  }
+
+  .surf-wordmark { display: flex; flex-direction: column; }
+
+  .surf-title {
+    font-size: 40px; font-weight: 900;
+    color: var(--white);
+    letter-spacing: -1.5px; line-height: 1;
+  }
+
+  /* gradient text: blue → lime */
+  .surf-title span {
+    background: linear-gradient(90deg, var(--blue), var(--lime));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .surf-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.38);
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-top: 5px;
+  }
+
+  .header-line {
+    width: 100%; height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 18px 0;
+    position: relative; z-index: 1;
+  }
+
+  .header-meta {
+    display: flex; gap: 32px;
+    position: relative; z-index: 1;
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 3px; }
+  .meta-label {
+    font-size: 10px; text-transform: uppercase;
+    letter-spacing: 2px; color: rgba(255,255,255,0.28);
+  }
+  .meta-value { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.68); }
+  .meta-value.blue { color: var(--blue); }
+  .meta-value.lime { color: var(--lime); }
+
+  /* ── SECTION TAG ── */
+  .section-tag {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 14px;
+    padding-left: 2px; opacity: .65;
+  }
+
+  /* ── CARDS ── */
+  .faq-grid { display: flex; flex-direction: column; gap: 10px; }
+
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 22px 26px;
+    border: 1.5px solid var(--border);
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 0 16px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+
+  /* alternate hover accent: blue cards / lime cards */
+  .card:nth-child(odd):hover  { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59,110,248,.07); }
+  .card:nth-child(even):hover { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(132,204,22,.07); }
+
+  /* number badge alternates between blue and lime-tinted navy */
+  .card:nth-child(odd)  .card-num { background: var(--navy); color: var(--white); }
+  .card:nth-child(even) .card-num {
+    background: linear-gradient(135deg, var(--navy), #1a3a10);
+    color: var(--lime);
+  }
+
+  .card-num {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+    letter-spacing: .5px;
+  }
+
+  .card-body { min-width: 0; }
+  .card h2 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .card p, .card li { font-size: 14px; color: var(--muted); line-height: 1.75; }
+  .card ul { list-style: none; }
+  .card ul li { padding-left: 18px; position: relative; }
+
+  /* bullet dashes alternate blue / lime */
+  .card:nth-child(odd)  ul li::before { content:'—'; position:absolute; left:0; top:4px; color:var(--blue); font-size:11px; }
+  .card:nth-child(even) ul li::before { content:'—'; position:absolute; left:0; top:4px; color:var(--lime); font-size:11px; }
+
+  strong { color: var(--navy); font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 24px;
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 26px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative; overflow: hidden;
+  }
+
+  footer::before {
+    content: '';
+    position: absolute; right: -20px; top: -20px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(132,204,22,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .footer-text { font-size: 14px; color: rgba(255,255,255,.45); line-height: 1.65; }
+  .footer-text strong { color: rgba(255,255,255,.8); font-weight: 600; }
+
+  .footer-right {
+    flex-shrink: 0;
+    display: flex; flex-direction: column;
+    align-items: flex-end; gap: 5px;
+  }
+
+  /* blue-to-lime gradient pill */
+  .footer-pill {
+    background: linear-gradient(90deg, var(--blue), var(--lime));
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .footer-year { font-size: 11px; color: rgba(255,255,255,.3); letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="trianglz-logo">
+      <img src="https://trianglz.com/_astro/logo-white.C6lQpNrQ_2sBSm4.webp" alt="TrianglZ"
+        onerror="this.style.display='none'; document.querySelector('.trianglz-fallback').style.display='block'"/>
+      <span class="trianglz-fallback">TrianglZ</span>
+    </div>
+
+    <div class="lime-tag">
+      <span class="dot"></span>
+      Summer 2026
+    </div>
+
+    <div class="surf-row">
+      <!-- animated wave icon -->
+      <div class="surf-icon">
+        <svg width="36" height="36" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="wave-path-1"
+            d="M3 22 Q9 11 17 16 Q25 21 31 10"
+            stroke="url(#wg1)" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <path class="wave-path-2"
+            d="M3 27 Q10 18 17 22 Q24 26 31 17"
+            stroke="url(#wg2)" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/>
+          <circle class="wave-dot" cx="17" cy="10" r="2.2" fill="url(#wg1)"/>
+          <defs>
+            <linearGradient id="wg1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#3B6EF8"/>
+              <stop offset="100%" stop-color="#84cc16"/>
+            </linearGradient>
+            <linearGradient id="wg2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#84cc16" stop-opacity=".7"/>
+              <stop offset="100%" stop-color="#3B6EF8" stop-opacity=".7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="surf-wordmark">
+        <div class="surf-title">SURF <span>2026</span></div>
+        <div class="surf-sub">by TrianglZ · Internal</div>
+      </div>
+    </div>
+
+    <div class="header-line"></div>
+
+    <div class="header-meta">
+      <div class="meta-item">
+        <span class="meta-label">Format</span>
+        <span class="meta-value">Online Program</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Sessions</span>
+        <span class="meta-value blue">9 Webinars</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Document</span>
+        <span class="meta-value lime">F&amp;Q</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- FAQ CARDS -->
+  <div class="section-tag">Frequently Asked Questions</div>
+
+  <div class="faq-grid">
+
+    <div class="card">
+      <div class="card-num">01</div>
+      <div class="card-body">
+        <h2>What is SURF?</h2>
+        <p>SURF is our <strong>2026 online summer program</strong> designed to open our doors to external talent and showcase how we actually work — especially how we've been leveraging <strong>AI in our day-to-day</strong>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">02</div>
+      <div class="card-body">
+        <h2>Why Are We Doing This?</h2>
+        <ul>
+          <li>Strengthen our <strong>employer brand</strong></li>
+          <li>Share knowledge <strong>at scale</strong></li>
+          <li>Position <strong>TrianglZ</strong> as a go-to hub for real, practical insights in software engineering</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">03</div>
+      <div class="card-body">
+        <h2>Who Is It For?</h2>
+        <ul>
+          <li>Students</li>
+          <li>Fresh graduates</li>
+          <li>Career switchers interested in <strong>software engineering</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">04</div>
+      <div class="card-body">
+        <h2>What Does the Program Include?</h2>
+        <p style="margin-bottom:8px;">A series of <strong>9 online webinars</strong> led by our own team members, focusing on:</p>
+        <ul>
+          <li>Real market insights</li>
+          <li>Hands-on knowledge</li>
+          <li>Perspectives that go beyond typical content</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">05</div>
+      <div class="card-body">
+        <h2>Who Will Be Delivering the Sessions?</h2>
+        <p><strong>Internal experts from our teams</strong> — giving them the opportunity to share their experience, represent their work, and build their presence as <strong>thought leaders</strong>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">06</div>
+      <div class="card-body">
+        <h2>Will It Be Open to Everyone?</h2>
+        <p>Yes, but <strong>with a limit.</strong> To ensure quality and engagement, the number of participants will be <strong>capped</strong>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-num">07</div>
+      <div class="card-body">
+        <h2>What's in It for Us Internally?</h2>
+        <ul>
+          <li>Positions our team as <strong>industry voices</strong></li>
+          <li>Encourages <strong>knowledge sharing</strong> across the organization</li>
+          <li>Creates a structured way to <strong>contribute to the tech community</strong></li>
+          <li>Connects us with <strong>potential future talent</strong></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-text">
+      If you still have questions, feel free to reach out —<br/>
+      <strong>this is just the start.</strong>
+    </div>
+    <div class="footer-right">
+      <div class="footer-pill">Live · 2026</div>
+      <div class="footer-year">© TrianglZ LLC</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
